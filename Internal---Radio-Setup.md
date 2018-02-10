@@ -51,7 +51,7 @@ Returns an array of radio settings in the following format
 ### TFAR_fnc_getLRSettings
 Returns an array of radio settings in the following format
 
-0. Active channel (0-7)
+0. Active channel (0-8)
 1. Volume (0-9)
 2. Array of channel frequencies (array of 9 strings)
 3. Stereo setting (0 = both, 1 = left, 2 = right)
