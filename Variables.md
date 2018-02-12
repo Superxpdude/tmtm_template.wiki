@@ -20,5 +20,16 @@ True/False if there is a headless client enabled and connected in the mission.
 Acts as a override for the loadout system autodetection. Useful for forcing certain units to use certain loadouts.
 If set to "config", the loadout system will try to use the unit classname as a loadout.
 
+### TFAR_SRChannel
+Assigned in the editor. Sets the default SW channel of a player unit.
+
+### TFAR_LRChannel
+Assigned in the editor. Sets the default LR channel of a player unit.
+
 # Group Variables
 
+### TFAR_SRChannel
+Assigned in the editor. Sets the default SW channel of all units in a group. Will be overridden by any unit-specific radio settings.
+
+### TFAR_LRChannel
+Assigned in the editor. Sets the default LR channel of all units in a group. Will be overridden by any unit-specific radio settings.
