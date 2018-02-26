@@ -22,14 +22,18 @@ If set to "config", the loadout system will try to use the unit classname as a l
 
 ### TFAR_SRChannel
 Assigned in the editor. Sets the default SW channel of a player unit.
+Accepts scalar values from 0-7
 
 ### TFAR_LRChannel
 Assigned in the editor. Sets the default LR channel of a player unit.
+Accepts scalar values from 0-8
 
 # Group Variables
 
 ### TFAR_SRChannel
 Assigned in the editor. Sets the default SW channel of all units in a group. Will be overridden by any unit-specific radio settings.
+Accepts scalar values from 0-7
 
 ### TFAR_LRChannel
 Assigned in the editor. Sets the default LR channel of all units in a group. Will be overridden by any unit-specific radio settings.
+Accepts scalar values from 0-8
