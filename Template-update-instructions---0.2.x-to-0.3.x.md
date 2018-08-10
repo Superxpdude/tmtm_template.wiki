@@ -5,6 +5,7 @@ There are three new files in there
 - CfgRespawnTemplates.hpp
 - XPTItemCargos.hpp
 - XPTVehicleSetup.hpp
+
 All other files are untouched, but these three **MUST** be added while updating.
 
 ### Description.ext will need to be updated.
