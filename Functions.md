@@ -1,5 +1,5 @@
 <table border="1">
-  <caption>Index of API functions (128 entries)</caption>
+  <caption>Index of API functions (38 entries)</caption>
   <thead>
     <tr>
       <th scope="col" width="640px">
