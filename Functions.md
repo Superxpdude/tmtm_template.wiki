@@ -589,8 +589,8 @@
         <ol start="0">
           <li><kbd>ARRAY</kbd> – error message array.
 		    <ol start="0">
-			  <li><kbd>BOOLEAN</kbd> - priority.
-			  <li><kbd>STRING</kbd> - error message.
+			  <li><kbd>BOOLEAN</kbd> - priority.</li>
+			  <li><kbd>STRING</kbd> - error message.</li>
 		    </ol>
 		  </li>
         </ol>
