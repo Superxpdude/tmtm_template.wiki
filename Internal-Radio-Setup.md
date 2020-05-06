@@ -46,7 +46,7 @@ Returns an array of radio settings in the following format
 6. Additional stereo
 7. PlayerUID of owner
 8. Speakers (Bool)
-9. Unknown
+9. Power status (Bool, can only be set by script)
 
 ### TFAR_fnc_getLRSettings
 Returns an array of radio settings in the following format
@@ -58,6 +58,6 @@ Returns an array of radio settings in the following format
 4. Encryption code (String)
 5. Additional Channel (0-7, -1 to disable)
 6. Additional stereo
-7. Unknown
+7. Radio Owner (not sure what this is for LR)
 8. Speakers (Bool)
-9. Unknown
+9. Power status (Bool, can only be set by script)
