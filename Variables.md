@@ -40,16 +40,25 @@ If set to "config", the loadout system will try to use the unit classname as a l
 Type: String  
 Acts as an override for the vehicle loadout system autodetection. Used to force a vehicle to use a specific loadout.
 
-### TFAR_SRChannel
+### XPT_TFAR_SRChannel
 Type: Scalar  
 Assigned in the editor. Sets the default SW channel of a player unit.
 Accepts scalar values from 0-7
 
-### TFAR_LRChannel
+### XPT_TFAR_LRChannel
 Type: Scalar  
 Assigned in the editor. Sets the default LR channel of a player unit.
 Accepts scalar values from 0-8
 
+### XPT_TFAR_SRAltChannel
+Type: Scalar
+Assigned in the editor. Sets the default SW additional channel of a player unit.
+Accepts scalar values from 0-7
+
+### XPT_TFAR_SRFreqs
+Type: Array
+Assigned in the editor. Array comprised of sub-arrays. Each sub-array contains a channel index (from 0-7), and a frequency. Values in this array will override the default frequencies assigned for that unit.  
+Example: If a unit has the following value in their init field: `this setVariable ["XPT_TFAR_SRFreqs",[1,115]]`. They will have their SW frequency for channel 2 set to 115. Note that the channel index is the channel number -1.
 
 # Group Variables
 
