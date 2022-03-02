@@ -31,14 +31,10 @@ Automatically set back to "true" when the map markers script is executed.
 
 # Object Variables
 
-### loadout
-Type: String  
-Acts as a override for the loadout system autodetection. Useful for forcing certain units to use certain loadouts.
-If set to "config", the loadout system will try to use the unit classname as a loadout.
-
 ### XPT_loadout
 Type: String  
-Acts as an override for the vehicle loadout system autodetection. Used to force a vehicle to use a specific loadout.
+Acts as a override for the loadout system autodetection. Useful for forcing certain units to use certain loadouts.
+If set to "config" (or if not set), the loadout system will try to use the unit classname as a loadout.
 
 ### XPT_TFAR_SRChannel
 Type: Scalar  
