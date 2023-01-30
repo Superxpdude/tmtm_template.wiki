@@ -84,3 +84,40 @@ uniformClass[] = {"uniform1", "uniform2"};
 ```
 In this example, when the loadout is applied to a unit, one of the provided loadouts will be selected at random to be applied.  
 This partial randomization is independent of any other partial randomization elements in the loadout. Thus it is impossible to guarantee that a unit will receive a given vest with a given uniform, as an example. For this, you will need "Full Randomization", as detailed below.
+
+### Full Randomization
+The loadout system also supports "full" randomization of loadouts. This form of randomization is compatible with all loadout elements, including weapons and inventory items.
+
+The full randomization system is activated when the top-level loadout has "sub-loadouts" defined. Example below:
+```cpp
+class example_random
+{
+	displayName = "Random Loadouts";
+	class random_1
+	{
+		// Loadout info goes here
+	};
+	class random_2
+	{
+		// Loadout info goes here
+	};
+};
+```
+In this case, when the `example_random` loadout is loaded, the loadout system will automatically select *either* the `random_1` loadout, or the `random_2` loadout to load instead. Each of these sub-loadouts must be a full loadout definition, as they are treated entirely separately.
+
+## Advanced Usage
+Since the loadout system uses the Arma 3 config format, and the loadouts are effectively stored as plaintext, there are some more advanced techniques that can be used to define and use loadouts.
+
+### Config Inheritance
+Config inheritance can be used to automatically have a loadout carry over certain elements from another loadout. Example:
+```cpp
+class rifleman {
+	// Loadout goes here
+};
+
+class squadleader: rifleman {
+	backpackClass = "B_Radiobag_F";
+};
+```
+In this example, the `squadleader` loadout will inherit all entries from the `rifleman` class (weapons, equipment, etc.). Once these values have been loaded, it will then overwrite the `backpackClass` entry with the new one. This ensures that the `squadleader` loadout will *always* be identical to the `rifleman` loadout, with the addition of a radio backpack.  
+This kind of config inheritance can be applied between multiple loadouts, and has no limits on how many variables can be inherited or overwritten.
