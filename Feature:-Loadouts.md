@@ -9,13 +9,15 @@ To enable XPT Loadouts for your mission, you will need to uncomment the line in 
 ```
 This will configure the loadout system to run automatically on mission start, and on player respawn.
 
-**Note**: When the loadout system is enabled, **ALL** player roles (excluding Zeus and spectators) **must** have a loadout defined in `XPTLoadouts.hpp`. Errors will be displayed for player units without a configured loadout.
+**Note**: When the loadout system is enabled, **ALL** player roles (excluding Zeus and spectators) **must** have a loadout defined in `config/XPTLoadouts.hpp`. Errors will be displayed for player units without a configured loadout.
 
 ### Exporting loadouts
-The loadout system includes an automatic export function, to aid in exporting loadouts from the 3DEN editor to the `XPTLoadouts.hpp` config file. To use this export function, execute the following code in the debug console (from either the 3DEN editor, or while previewing the mission):
+The loadout system includes an automatic export function, to aid in exporting loadouts from the 3DEN editor to the `config/XPTLoadouts.hpp` config file. To use this export function, execute the following code in the debug console (from either the 3DEN editor, or while previewing the mission):
 ```sqf
 [] call XPT_fnc_exportInventory
 ```
+
+**NOTE**: This will automatically copy the exported loadouts to your clipboard. **DO NOT** copy the output from the debug console into your file, you will end up with duplicated quote marks which will cause you a *lot* of problems.
 
 This function has the following behaviour:
  - When called from the 3DEN editor, the function will export loadouts for all playable units in the mission, and copy the results to your clipboard. To avoid errors however, this function will ignore any duplicate classnames in the playable units list.  
@@ -130,3 +132,31 @@ By default, XPT Loadouts will look for a loadout that matches the class name of 
 this setVariable ["XPT_loadout", "myloadout"]
 ```
 The above code, when placed in a unit's init field in the editor, will cause them to load the "myLoadout" loadout instead of the loadout that matches their classname.
+
+### Loadout Groups
+XPT Loadouts supports switching *all* player loadouts to a different "set" of loadouts during the mission. This can be particularly useful, as an example, if your mission has players acquire better gear as an objective, and you want players to respawn with the improved equipment should they die after that point.
+
+Using loadout groups involves the `config/XPTLoadoutGroups.hpp` file. This file is set up as follows:
+```cpp
+// Group name goes here. Multiple groups can be defined to be used during the mission.
+class exampleGroup
+{
+	// Loadouts here should match unit classnames
+	class loadout1
+	{
+		*Loadout information goes here*
+	};
+	
+	class loadout2
+	{
+		*Loadout information goes here*
+	};
+};
+```
+Multiple loadout groups can be defined within a mission, and multiple loadouts can be defined within a loadout group. When a loadout group is set during the mission, the loadout system will attempt to load loadouts from within the specified group. Should a matching loadout not be found within that group, the loadout system will fall back to using the standard `config/XPTLoadouts.hpp` definition.
+
+To make use of the groups system during a mission, call the following function on the server (it will have no effect anywhere else):
+```sqf
+["myLoadoutGroup"] call XPT_fnc_setLoadoutGroup;
+```
+Loadout groups can also make use of config inheritance. See the above section for the general concept of how that works.
