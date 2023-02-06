@@ -105,6 +105,8 @@ class example_random
 ```
 In this case, when the `example_random` loadout is loaded, the loadout system will automatically select *either* the `random_1` loadout, or the `random_2` loadout to load instead. Each of these sub-loadouts must be a full loadout definition, as they are treated entirely separately.
 
+Note that full random sub-loadouts can still *individually* contain partial-randomization equipment entries.
+
 ## Advanced Usage
 Since the loadout system uses the Arma 3 config format, and the loadouts are effectively stored as plaintext, there are some more advanced techniques that can be used to define and use loadouts.
 
