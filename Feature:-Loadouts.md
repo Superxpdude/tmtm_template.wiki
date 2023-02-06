@@ -1,8 +1,8 @@
 The template contains a powerful loadout system, commonly referred to as "XPTLoadouts". This system defines loadouts in the mission in a config file, and ensures that players *always* receive the correct gear for their role, especially in cases where there are multiple player units in the same role.
 
-## Usage
+# Usage
 
-### Enabling XPT Loadouts
+## Enabling XPT Loadouts
 To enable XPT Loadouts for your mission, you will need to uncomment the line in `description.ext` that contains the following text:
 ```sqf
 #define XPT_DEFINE_CUSTOMLOADOUTS 1
@@ -11,7 +11,7 @@ This will configure the loadout system to run automatically on mission start, an
 
 **Note**: When the loadout system is enabled, **ALL** player roles (excluding Zeus and spectators) **must** have a loadout defined in `config/XPTLoadouts.hpp`. Errors will be displayed for player units without a configured loadout.
 
-### Exporting loadouts
+## Exporting loadouts
 The loadout system includes an automatic export function, to aid in exporting loadouts from the 3DEN editor to the `config/XPTLoadouts.hpp` config file. To use this export function, execute the following code in the debug console (from either the 3DEN editor, or while previewing the mission):
 ```sqf
 [] call XPT_fnc_exportInventory
@@ -72,7 +72,7 @@ class example {
 ```
 The class name at the top of the loadout definition is how the loadout system will identify this loadout. By default, this name should match the classname of the units that will be receiving this loadout upon respawn.
 
-### Partial Randomization
+## Partial Randomization
 The loadout system supports "partial" randomization of loadouts for the following equipment slots:
  - `uniformClass`
  - `headgearClass`
@@ -87,7 +87,7 @@ uniformClass[] = {"uniform1", "uniform2"};
 In this example, when the loadout is applied to a unit, one of the provided loadouts will be selected at random to be applied.  
 This partial randomization is independent of any other partial randomization elements in the loadout. Thus it is impossible to guarantee that a unit will receive a given vest with a given uniform, as an example. For this, you will need "Full Randomization", as detailed below.
 
-### Full Randomization
+## Full Randomization
 The loadout system also supports "full" randomization of loadouts. This form of randomization is compatible with all loadout elements, including weapons and inventory items.
 
 The full randomization system is activated when the top-level loadout has "sub-loadouts" defined. Example below:
@@ -109,10 +109,10 @@ In this case, when the `example_random` loadout is loaded, the loadout system wi
 
 Note that full random sub-loadouts can still *individually* contain partial-randomization equipment entries.
 
-## Advanced Usage
+# Advanced Usage
 Since the loadout system uses the Arma 3 config format, and the loadouts are effectively stored as plaintext, there are some more advanced techniques that can be used to define and use loadouts.
 
-### Config Inheritance
+## Config Inheritance
 Config inheritance can be used to automatically have a loadout carry over certain elements from another loadout. Example:
 ```cpp
 class rifleman {
@@ -126,14 +126,14 @@ class squadleader: rifleman {
 In this example, the `squadleader` loadout will inherit all entries from the `rifleman` class (weapons, equipment, etc.). Once these values have been loaded, it will then overwrite the `backpackClass` entry with the new one. This ensures that the `squadleader` loadout will *always* be identical to the `rifleman` loadout, with the addition of a radio backpack.  
 This kind of config inheritance can be applied between multiple loadouts, and has no limits on how many variables can be inherited or overwritten.
 
-### Overwriting default loadouts
+## Overwriting default loadouts
 By default, XPT Loadouts will look for a loadout that matches the class name of the player unit when the player respawns. This auto-detection can be overridden by setting a variable on the unit.
 ```sqf
 this setVariable ["XPT_loadout", "myloadout"]
 ```
 The above code, when placed in a unit's init field in the editor, will cause them to load the "myLoadout" loadout instead of the loadout that matches their classname.
 
-### Loadout Groups
+## Loadout Groups
 XPT Loadouts supports switching *all* player loadouts to a different "set" of loadouts during the mission. This can be particularly useful, as an example, if your mission has players acquire better gear as an objective, and you want players to respawn with the improved equipment should they die after that point.
 
 Using loadout groups involves the `config/XPTLoadoutGroups.hpp` file. This file is set up as follows:
