@@ -123,3 +123,10 @@ class squadleader: rifleman {
 ```
 In this example, the `squadleader` loadout will inherit all entries from the `rifleman` class (weapons, equipment, etc.). Once these values have been loaded, it will then overwrite the `backpackClass` entry with the new one. This ensures that the `squadleader` loadout will *always* be identical to the `rifleman` loadout, with the addition of a radio backpack.  
 This kind of config inheritance can be applied between multiple loadouts, and has no limits on how many variables can be inherited or overwritten.
+
+### Overwriting default loadouts
+By default, XPT Loadouts will look for a loadout that matches the class name of the player unit when the player respawns. This auto-detection can be overridden by setting a variable on the unit.
+```sqf
+this setVariable ["XPT_loadout", "myloadout"]
+```
+The above code, when placed in a unit's init field in the editor, will cause them to load the "myLoadout" loadout instead of the loadout that matches their classname.
